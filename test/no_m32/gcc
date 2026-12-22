@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# gcc for hosts which cannot build for 32 bits (like Linux on arm64): it drops -m32, which
+# BabbleSim uses for the *.32.a libraries. Those come out 64 bit, and nothing needs them here.
+here=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
+for arg; do
+  shift
+  [ "$arg" = -m32 ] || set -- "$@" "$arg"
+done
+exec gcc "$@"
