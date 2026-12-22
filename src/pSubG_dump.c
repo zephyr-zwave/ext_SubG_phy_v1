@@ -72,7 +72,7 @@ static bool stop;
 /**
  * @brief Skip the rest of a line.
  *
- * Like bs_skipline(), which misses the end of the file where char is unsigned, like on arm64.
+ * Like bs_skipline(), which misses the end of the file where char is unsigned.
  */
 static void skip_line(FILE *f) {
   int c;

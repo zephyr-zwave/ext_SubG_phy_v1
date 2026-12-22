@@ -60,10 +60,9 @@ delay.
 ## Building and testing
 
 With the components in the `components` folder of BabbleSim, the usual `make everything` builds
-all of them. `test/build.sh <output path>` does the same out of tree, and also works where gcc
-cannot build for 32 bits, like Linux on arm64: BabbleSim builds some libraries for 32 bits too, and
-the script builds those for 64 bits instead. On arm64 `ext_libCryptov1` still fails, which make
-reports and ignores: nothing here uses it.
+all of them. `test/build.sh <output path>` does the same out of tree. Like the rest of BabbleSim it
+needs an x86-64 Linux with a gcc that also builds for 32 bits (`gcc-multilib`). Where x86-64 is
+emulated `ext_libCryptov1` fails, which make reports and ignores: nothing here uses it.
 
 ```
 test/build.sh /tmp/bsim && test/run_tests.sh /tmp/bsim
