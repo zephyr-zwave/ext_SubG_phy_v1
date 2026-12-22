@@ -1,0 +1,15 @@
+bs_SubG_phy_v1
+*.d
+*.o
+*.a
+*.so
+*.d
+*.Tsymbols
+*.gcda
+*.gcno
+*~
+~*.~*
+/.*project
+.settings/*
+RunResults*
+*/__pycache__/*
