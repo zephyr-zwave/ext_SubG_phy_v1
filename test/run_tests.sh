@@ -13,7 +13,9 @@ failures=0
 R1=868420000
 R2=868400000
 R3=869850000
-ALL="R3:$R3 R2:$R2 R1:$R1"
+# The first one of EU Long Range (5005 Table 4.1)
+LR1=864000000
+ALL="R3:$R3 R2:$R2 R1:$R1 LR1:$LR1"
 MS=1000
 S=1000000
 
@@ -56,7 +58,7 @@ expect() {
 
 psdu=0102030401410a0d0255aa
 
-for r in R1 R2 R3; do
+for r in R1 R2 R3 LR1; do
   simulate exchange_$r "" "$((10 * MS)) TX $r ${!r} 0 $psdu
 $((100 * MS)) RX $((100 * MS)) $ALL" "0 RX $((90 * MS)) $ALL
 $((110 * MS)) TX $r ${!r} 0 ${psdu}01"
@@ -77,12 +79,15 @@ simulate cut "-argschannel -file=$tmp/cut" "$((10 * MS)) TX R3 $R3 0 $psdu" \
 expect "frame lost in a cut link" 0 "RX [FBE]" cut.1
 expect "frame received by another device meanwhile" 1 "RX FRAME" cut.2
 
-# The interferer starts after the sync word
-for r in R1 R2 R3; do
+# The interferer starts after the sync word. LR1 spreads its signal: a stronger one is needed
+for r in R1 R2 R3 LR1; do
   simulate interferer_$r "" "$((10 * MS)) TX $r ${!r} 0 $psdu" "0 RX $((90 * MS)) $ALL" \
-    "$((11 * MS)) CW ${!r} 0 $((30 * MS))"
+    "$((11 * MS)) CW ${!r} $([ $r = LR1 ] && echo 10 || echo 0) $((30 * MS))"
   expect "$r frame corrupted by an interferer" 0 "RX FRAME" interferer_$r.1
 done
+simulate spread "" "$((10 * MS)) TX LR1 $LR1 0 $psdu" "0 RX $((90 * MS)) $ALL" \
+  "$((11 * MS)) CW $LR1 0 $((30 * MS))"
+expect "LR1 frame that withstands an interferer as strong as it" 1 "RX FRAME LR1" spread.1
 simulate collision "" "$((10 * MS)) TX R3 $R3 0 $big" "0 RX $((90 * MS)) $ALL" \
   "$((15 * MS)) TX R3 $R3 0 $big"
 expect "frame corrupted by another one" 1 "RX ERROR R3" collision.1
@@ -102,6 +107,10 @@ checks=$(for i in $(seq 1 9); do echo "$((i * 100123)) RX 4900 R2:$R2"; done)
 simulate beam "" "$((250 * MS)) BEAM R2 $R2 0 2 171 $((300 * MS))" "$checks"
 expect "R2 beam found in the brief checks during it" 6 "RX BEAM R2 .* 5502ab" beam.1
 expect "brief checks without beam" 6 "RX end" beam.1
+
+# Long Range: the node ID is of 12 bits
+simulate beam_lr "" "$((10 * MS)) BEAM LR1 $LR1 0 258 171 $((100 * MS))" "$((50 * MS)) RX 2000 LR1:$LR1"
+expect "LR1 beam found in a brief check" 1-3 "RX BEAM LR1 .* 550102ab" beam_lr.1
 simulate no_beam "" "$((250 * MS)) TX R2 $R2 0 $psdu" "$checks"
 expect "no beam found when there is none" 0 "RX BEAM" no_beam.1
 
@@ -120,6 +129,8 @@ fer R3 89 298-300
 fer R1 120 0-3
 fer R2 118 0-3
 fer R3 115 0-3
+fer LR1 102 298-300
+fer LR1 113 0-3
 
 # Determinism: dump a marginal link, then compare two more runs to it
 marginal=$(for i in $(seq 50); do echo "$((i * 50 * MS)) TX R3 $R3 0 $big"; done)
