@@ -7,11 +7,11 @@ attenuation between devices and a modem model for each receiver.
 
 It needs these components besides BabbleSim's own libUtilv1, libPhyComv1 and libRandv2:
 
-* [ext_SubG_libPhyComv1](https://github.com/Yagoor/ext_SubG_libPhyComv1): communication with the
+* [ext_SubG_libPhyComv1](https://github.com/zephyr-zwave/ext_SubG_libPhyComv1): communication with the
   devices. Its README describes the protocol, and lists all components
-* [ext_SubG_channel_multiatt](https://github.com/Yagoor/ext_SubG_channel_multiatt)
-* [ext_SubG_modem_ZWave_simple](https://github.com/Yagoor/ext_SubG_modem_ZWave_simple)
-* [ext_SubG_device_script](https://github.com/Yagoor/ext_SubG_device_script), only for the tests
+* [ext_SubG_channel_multiatt](https://github.com/zephyr-zwave/ext_SubG_channel_multiatt)
+* [ext_SubG_modem_ZWave_simple](https://github.com/zephyr-zwave/ext_SubG_modem_ZWave_simple)
+* [ext_SubG_device_script](https://github.com/zephyr-zwave/ext_SubG_device_script), only for the tests
 
 ## Use
 
