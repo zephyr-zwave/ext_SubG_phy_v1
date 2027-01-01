@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (c) 2026-2027 Yago Fontoura do Rosario <yago.rosario@hotmail.com.br>
 # SPDX-License-Identifier: Apache-2.0
 # Test the sub-GHz phy, channel and modem with bare devices: test/run_tests.sh <output path>
 # <output path> is that given to build.sh

@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (c) 2026-2027 Yago Fontoura do Rosario <yago.rosario@hotmail.com.br>
 # SPDX-License-Identifier: Apache-2.0
 # Build all of BabbleSim out of tree: test/build.sh <output path>
 set -e
